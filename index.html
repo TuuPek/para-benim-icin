@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aga Bana Para Atar Mısın 💸</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(180deg, #b2f0b2, #5cd65c);
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .container {
+    position: relative;
+    top: 35%;
+    transform: translateY(-50%);
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    color: #034d0b;
+    margin-bottom: 30px;
+  }
+
+  button {
+    font-size: 1.2rem;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #yes {
+    background: linear-gradient(90deg, #00b33c, #00e64d);
+    color: white;
+    margin-right: 15px;
+  }
+
+  #no {
+    background: #e0e0e0;
+    color: #222;
+  }
+
+  #yes:hover {
+    transform: scale(1.1);
+  }
+
+  .message {
+    margin-top: 25px;
+    font-size: 1.3rem;
+    color: #064b0f;
+  }
+
+  .money {
+    position: absolute;
+    font-size: 2rem;
+    animation: fall 2s linear infinite;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(0) rotate(0deg); opacity: 1;}
+    100% {transform: translateY(100vh) rotate(360deg); opacity: 0;}
+  }
+
+  .iban {
+    font-size: 1.4rem;
+    color: #013b0b;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+  <div class="container" id="content">
+    <h1>Aga bana para atar mısın? 💸</h1>
+    <button id="yes">Evet 💵</button>
+    <button id="no">Hayır 😢</button>
+    <div class="message" id="message"></div>
+  </div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const message = document.getElementById("message");
+  const content = document.getElementById("content");
+
+  const noMessages = [
+    "Emin misin aga? 😔",
+    "Aga ne yapıyosun be yaa 😩",
+    "Bence atarsın be aga 😏",
+    "Hadi aga, azıcık ya 💸",
+    "Айде бе брат, малко пари 😢 (hadi be kardeşim, az para 😢)",
+    "Bir daha düşün aga 🥺",
+    "Biliyom atıcan aslında 💵"
+  ];
+
+  let noCount = 0;
+
+  noBtn.addEventListener("click", () => {
+    if (noCount < noMessages.length) {
+      message.textContent = noMessages[noCount];
+      noCount++;
+      yesBtn.style.transform = `scale(${1 + noCount * 0.2})`;
+      yesBtn.style.fontSize = `${1.2 + noCount * 0.2}rem`;
+    } else {
+      message.textContent = "Tamam aga pes ettin 😩 Bas şuna artık 💸";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    content.innerHTML = `
+      <h1>Biledim atıcanı! 💸</h1>
+      <div class="iban">IBAN: <strong>BE65 0638 0070 2396</strong></div>
+      <div class="message">💵💰 Para yağmuru başlasın aga 💸</div>
+    `;
+    startMoneyRain();
+  });
+
+  function startMoneyRain() {
+    const emojis = ["💸", "💵", "💰", "💶"];
+    setInterval(() => {
+      const money = document.createElement("div");
+      money.classList.add("money");
+      money.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      money.style.left = Math.random() * 100 + "vw";
+      money.style.top = "-2rem";
+      money.style.animationDuration = (Math.random() * 2 + 2) + "s";
+      document.body.appendChild(money);
+      setTimeout(() => money.remove(), 4000);
+    }, 100);
+  }
+</script>
+</body>
+</html>
